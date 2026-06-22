@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternXP - Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0B0F19] text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900">
+
+    <nav class="border-b border-slate-800 bg-[#0B0F19]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+                InternXP<span class="text-emerald-400">.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="welcomeName" class="text-xs font-semibold text-slate-300 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+                    👋 Loading Intern...
+                </span>
+                <button id="logoutBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-all">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="space-y-6">
+            <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Your Rank</h3>
+                    <span id="displayLevel" class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-500/20">
+                        Level 1: Rookie
+                    </span>
+                </div>
+                <div class="mb-2 flex justify-between text-xs font-medium">
+                    <span class="text-slate-400">Experience Points (XP)</span>
+                    <span id="xpText" class="text-emerald-400 font-bold">0 / 1000 XP</span>
+                </div>
+                <div class="w-full bg-[#0B0F19] h-2 rounded-full overflow-hidden border border-slate-800/60">
+                    <div id="xpProgressBar" class="bg-gradient-to-r from-emerald-400 to-teal-400 h-full w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                    🏆 Top Performers Leaderboard
+                </h3>
+                <div class="overflow-hidden rounded-xl border border-slate-800 bg-[#0B0F19]">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+                                <th class="p-3 pl-4">Pos</th>
+                                <th class="p-3">Name</th>
+                                <th class="p-3 text-right pr-4">LVL / XP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody" class="text-xs text-slate-300 divide-y divide-slate-850">
+                            <tr>
+                                <td colspan="3" class="p-4 text-center text-slate-500 text-[11px]">Loading rankings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Certificate Status</h3>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">Unlock eligibility by reaching Level 3 and completing all tasks.</p>
+                <button id="certBtn" disabled class="w-full bg-slate-800 text-slate-500 font-bold py-3 rounded-xl text-xs uppercase tracking-wider cursor-not-allowed border border-slate-700/60 transition-all">
+                    Locked (Not Eligible)
+                </button>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
+            <h2 class="text-xl font-bold mb-6 text-slate-200 tracking-wide">Assigned Internship Tasks</h2>
+            <div id="tasksList" class="space-y-4">
+                <p class="text-xs text-slate-500">Loading your personalized tasks...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="student-dash.js"></script>
+</body>
+</html>

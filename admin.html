@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternXP - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0B0F19] text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900">
+
+    <nav class="border-b border-slate-800 bg-[#0B0F19]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+                InternXP Admin<span class="text-emerald-400">.</span>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button onclick="window.location.href='mentor-review.html'" class="relative inline-flex items-center text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-3.5 py-2 rounded-xl border border-slate-700 transition-all gap-2 shadow-md">
+                    <span>Review Submissions 🚀</span>
+                    <span id="pendingBadge" class="hidden bg-rose-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-black animate-pulse">0</span>
+                </button>
+                
+                <button id="logoutBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-all">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl h-fit">
+            <h3 class="text-lg font-bold mb-4 text-slate-200 tracking-wide">Create New Task</h3>
+            <form id="taskForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5 tracking-wider">Task Title</label>
+                    <input type="text" id="taskTitle" required placeholder="e.g., Build Frontend Dashboard" class="w-full bg-[#0B0F19] border border-slate-800 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-emerald-500/50 text-white placeholder-slate-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5 tracking-wider">XP Points Reward</label>
+                    <input type="number" id="taskXp" required placeholder="e.g., 300" class="w-full bg-[#0B0F19] border border-slate-800 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-emerald-500/50 text-white placeholder-slate-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5 tracking-wider">Task Description</label>
+                    <textarea id="taskDesc" rows="4" required placeholder="Describe task criteria..." class="w-full bg-[#0B0F19] border border-slate-800 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-emerald-500/50 text-white placeholder-slate-600"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/10">
+                    Publish Task 🚀
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
+            <h2 class="text-xl font-bold mb-4 text-slate-200 tracking-wide">Live Active Tasks</h2>
+            <div id="adminTasksList" class="space-y-4">
+                <p class="text-xs text-slate-500">Loading active tasks...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="admin-dash.js"></script>
+</body>
+</html>

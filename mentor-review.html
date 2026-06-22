@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternXP - Mentor Review Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0B0F19] text-slate-100 font-sans">
+
+    <nav class="border-b border-slate-800 bg-[#0B0F19]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent">
+                InternXP Dashboard <span class="text-xs text-indigo-400 font-semibold bg-indigo-500/10 px-2 py-1 rounded border border-indigo-500/20 ml-2">Mentor View</span>
+            </div>
+            <button id="logoutBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-all">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
+            <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-200">Pending Task Submissions</h2>
+                    <p class="text-xs text-slate-400 mt-1">Review GitHub links and award custom XP based on performance quality.</p>
+                </div>
+            </div>
+
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-[#0B0F19]">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-[11px] uppercase font-bold text-slate-400 tracking-wider bg-slate-900/30">
+                            <th class="p-4 pl-6">Student Details</th>
+                            <th class="p-4">Task Title</th>
+                            <th class="p-4">Max XP</th>
+                            <th class="p-4">Submission Link</th>
+                            <th class="p-4 w-44">Award Custom XP</th>
+                            <th class="p-4 text-center pr-6 w-32">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTableBody" class="text-xs text-slate-300 divide-y divide-slate-850">
+                        <tr>
+                            <td colspan="6" class="p-8 text-center text-slate-500 text-sm">Loading submissions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="mentor-review.js"></script>
+</body>
+</html>

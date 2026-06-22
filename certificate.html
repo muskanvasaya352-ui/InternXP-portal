@@ -1,0 +1,224 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternXP - Your Certificate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body {
+                print-color-adjust: exact !important;
+                background: #0B0F19 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-area {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0B0F19] p-4 sm:p-10 text-slate-100 flex flex-col items-center justify-start min-h-screen pt-24 relative">
+
+    <!-- FIXED NAVIGATION HEADER FOR BUTTONS -->
+    <div class="no-print fixed top-0 left-0 right-0 bg-slate-950/90 backdrop-blur-md border-b border-slate-900 py-4 px-6 flex justify-between items-center z-50 shadow-xl">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">Certificate Generated</span>
+        </div>
+        <div class="flex gap-3">
+            <!-- Fixed Redirect path to student.html -->
+            <button onclick="window.location.href='student.html'"
+                class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg border border-slate-800 transition-all font-bold">
+                &larr; Exit
+            </button>
+            <button onclick="window.print()"
+                class="text-xs font-black bg-emerald-500 hover:bg-emerald-600 text-slate-950 px-5 py-2 rounded-lg transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20 uppercase tracking-wider">
+                Download PDF / Print 🖨️
+            </button>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE CARD -->
+    <div id="certificateCard"
+        class="print-area w-full max-w-[800px] aspect-[16/10] bg-slate-950 border-[10px] border-slate-800 p-10 flex flex-col items-center justify-between shadow-2xl rounded-2xl relative overflow-hidden">
+
+        <div id="themeGlow"
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[100px] bg-emerald-500/5 blur-[80px] rounded-full pointer-events-none transition-all duration-500">
+        </div>
+
+        <div class="text-center w-full z-10">
+            <h1
+                class="text-5xl font-black tracking-tighter bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent mb-1">
+                InternXP<span class="text-emerald-400">.</span></h1>
+            <p class="text-[10px] text-slate-500 uppercase font-black tracking-[3px] mb-6">Virtual Internship Program
+            </p>
+            <h2 id="certTitle" class="text-2xl font-black text-slate-100 tracking-wide uppercase">Certificate of
+                Appreciation</h2>
+        </div>
+
+        <div class="text-center flex flex-col items-center flex-grow justify-center w-full max-w-[620px] z-10 my-4">
+            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-3">This honor is proudly
+                presented to</p>
+
+            <p
+                class="text-5xl font-black text-white mb-5 tracking-tight bg-gradient-to-b from-white to-slate-300 bg-clip-text text-transparent">
+                You</p>
+
+            <p id="certDescription" class="text-xs text-slate-400 leading-relaxed mb-6 font-medium max-w-[520px]">
+                For achieving exceptional performance and demonstrating outstanding technical excellence throughout the
+                virtual engineering track. This recognition is granted for unparalleled dedication and problem-solving
+                skill.
+            </p>
+
+            <div id="achievementBadge"
+                class="bg-slate-900 text-slate-400 border border-slate-800 font-extrabold px-5 py-2 rounded-xl text-[11px] uppercase tracking-wider flex items-center gap-2 transition-all duration-500 shadow-md">
+                <span id="rankIcon">🎯</span>
+                <span id="rankText">Verifying Achievement...</span>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-end w-full border-t border-slate-900 pt-6 z-10">
+            <div>
+                <p class="text-[10px] text-slate-500 font-medium tracking-wide">Status: <span id="verificationStatus"
+                        class="font-bold text-emerald-400">Verified Intern</span></p>
+                <p id="certIdDisplay" class="text-[9px] text-slate-600 mt-0.5 tracking-wider font-mono">ID: IXP-PENDING
+                </p>
+            </div>
+
+            <div
+                class="w-20 h-20 bg-slate-900 border border-slate-800 p-1.5 rounded-xl flex items-center justify-center">
+                <img id="verifyQr"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://internxp.com/verify"
+                    alt="QR" class="w-full h-full opacity-80 invert">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // --- FIREBASE CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyANKbtbdNYaB9xGIWle3MSQH5dhzAcUK-U",
+            authDomain: "internxp-fe1f6.firebaseapp.com",
+            projectId: "internxp-fe1f6",
+            storageBucket: "internxp-fe1f6.firebasestorage.app",
+            messagingSenderId: "39582404498",
+            appId: "1:39582404498:web:436fadc483ddaabfbbbb4b"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                calculateUserRankAndStyle(user.uid);
+            } else {
+                window.location.href = "auth.html";
+            }
+        });
+
+        function calculateUserRankAndStyle(currentUid) {
+            db.collection("users")
+                .where("role", "==", "student")
+                .get()
+                .then((snapshot) => {
+                    let studentsList = [];
+                    snapshot.forEach((doc) => {
+                        studentsList.push({ id: doc.id, weeklyXp: doc.data().weeklyXp || 0 });
+                    });
+
+                    // Sorting by Weekly XP locally
+                    studentsList.sort((a, b) => b.weeklyXp - a.weeklyXp);
+
+                    let rank = 0;
+                    for (let i = 0; i < studentsList.length; i++) {
+                        if (studentsList[i].id === currentUid) {
+                            rank = i + 1;
+                            break;
+                        }
+                    }
+
+                    applyCertificateTheme(rank, currentUid);
+                })
+                .catch(err => console.error("Error generating rank template:", err));
+        }
+
+        function applyCertificateTheme(rank, uid) {
+            const card = document.getElementById('certificateCard');
+            const glow = document.getElementById('themeGlow');
+            const title = document.getElementById('certTitle');
+            const badge = document.getElementById('achievementBadge');
+            const rIcon = document.getElementById('rankIcon');
+            const rText = document.getElementById('rankText');
+            const desc = document.getElementById('certDescription');
+            const certId = document.getElementById('certIdDisplay');
+            const qr = document.getElementById('verifyQr');
+
+            certId.innerText = `ID: IXP-${uid.substring(0, 6).toUpperCase()}-${rank}`;
+            qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://internxp.com/verify/${uid}`;
+
+            if (rank === 1) {
+                card.style.borderColor = "#fbbf24";
+                glow.className = "absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-amber-500/20 blur-[100px] rounded-full pointer-events-none";
+                title.innerText = "Elite Champion Certificate";
+                title.className = "text-2xl font-black text-amber-400 tracking-wide uppercase";
+                badge.className = "bg-amber-500/10 text-amber-400 border border-amber-500/30 font-black px-5 py-2 rounded-xl text-[11px] uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-amber-500/5 animate-pulse";
+                rIcon.innerText = "🥇";
+                rText.innerText = "Rank 1 Holder (Gold)";
+                desc.innerText = "For achieving the highest milestone possible, securing Rank 1 on the live leaderboard. This exceptional honor distinguishes the holder as the top developer of the cohort, displaying ultimate technical prowess.";
+            }
+            else if (rank === 2) {
+                card.style.borderColor = "#94a3b8";
+                glow.className = "absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-slate-400/20 blur-[100px] rounded-full pointer-events-none";
+                title.innerText = "Elite Runner-Up Certificate";
+                title.className = "text-2xl font-black text-slate-300 tracking-wide uppercase";
+                badge.className = "bg-slate-400/10 text-slate-300 border border-slate-400/30 font-black px-5 py-2 rounded-xl text-[11px] uppercase tracking-wider flex items-center gap-2 shadow-md";
+                rIcon.innerText = "🥈";
+                rText.innerText = "Rank 2 Holder (Silver)";
+                desc.innerText = "For an extraordinary performance throughout the program, securing Rank 2 on the competitive leaderboard. This accolade honors superior skill mastery, consistency, and exceptional problem-solving capabilities.";
+            }
+            else if (rank === 3) {
+                card.style.borderColor = "#b45309";
+                glow.className = "absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-amber-700/20 blur-[100px] rounded-full pointer-events-none";
+                title.innerText = "Elite Developer Certificate";
+                title.className = "text-2xl font-black text-amber-600 tracking-wide uppercase";
+                badge.className = "bg-amber-700/10 text-amber-500 border border-amber-700/30 font-black px-5 py-2 rounded-xl text-[11px] uppercase tracking-wider flex items-center gap-2 shadow-md";
+                rIcon.innerText = "🥉";
+                rText.innerText = "Rank 3 Holder (Bronze)";
+                desc.innerText = "For demonstrating elite programming talents and securing Rank 3 on the global leaderboard. This certificate recognizes high-tier engagement, technical excellence, and rapid project execution.";
+            }
+            else {
+                card.style.borderColor = "#10b981";
+                glow.className = "absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none";
+                title.innerText = "Certificate of Completion";
+                title.className = "text-2xl font-black text-emerald-400 tracking-wide uppercase";
+                badge.className = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-black px-5 py-2 rounded-xl text-[11px] uppercase tracking-wider flex items-center gap-2";
+                rIcon.innerText = "🎓";
+                rText.innerText = "Program Graduate";
+                desc.innerText = "For successfully completing all core tasks and advancing to Level 3 within the virtual internship space. This template validates the successful mastery of modern engineering skills and professional project build standards.";
+            }
+        }
+    </script>
+</body>
+
+</html>
+
+```
